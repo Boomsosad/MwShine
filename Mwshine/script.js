@@ -1,204 +1,292 @@
-// ============================================
-// ADVANCED ANIMATIONS - MW SHINE TOGETHER
-// ============================================
-
 document.addEventListener('DOMContentLoaded', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ========== 1. HERO ENTRANCE ANIMATION ==========
+    // Hero entrance
     const heroContent = document.getElementById('hero-content');
-    setTimeout(() => {
-        heroContent.style.opacity = '1';
-        heroContent.style.transform = 'translateY(0)';
-        heroContent.style.transition = 'all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1)';
-    }, 300);
+    const heroBadge = document.querySelector('.hero-badge');
 
-    // ========== 2. PARALLAX SCROLLING EFFECT ==========
+    function revealHero() {
+        if (heroContent) {
+            heroContent.style.opacity = '1';
+            heroContent.style.transform = 'translateY(0)';
+            heroContent.style.transition = 'all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1)';
+        }
+        if (heroBadge) {
+            heroBadge.style.opacity = '1';
+            heroBadge.style.transition = 'opacity 1s ease 0.5s';
+        }
+    }
+
+    if (prefersReducedMotion) {
+        revealHero();
+    } else {
+        setTimeout(revealHero, 300);
+    }
+
+    // Parallax on hero
     const hero = document.querySelector('.hero');
     let ticking = false;
 
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            window.requestAnimationFrame(() => {
-                const scrolled = window.pageYOffset;
-
-                // Parallax effect on hero
-                if (hero && scrolled < window.innerHeight) {
-                    hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-                    hero.style.opacity = 1 - (scrolled / window.innerHeight) * 0.8;
-                }
-
-                ticking = false;
-            });
-            ticking = true;
-        }
-    });
-
-    // ========== 3. ADVANCED SCROLL REVEAL ==========
-    const observerOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -80px 0px"
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-
-                if (entry.target.classList.contains('policy-card')) {
-                    entry.target.style.transform = 'translateY(0)';
-                } else if (entry.target.classList.contains('member-card')) {
-                    entry.target.style.transform = 'scale(1)';
-                }
-
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    // Apply staggered animations
-    const revealElements = document.querySelectorAll('.scroll-reveal');
-    revealElements.forEach((el, index) => {
-        const delay = (index % 3) * 0.15;
-        el.style.transitionDelay = `${delay}s`;
-        el.style.transition = 'all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1)';
-        observer.observe(el);
-    });
-
-    // ========== 4. SMOOTH SCROLL ==========
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
+    if (hero && !prefersReducedMotion) {
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    if (scrolled < window.innerHeight) {
+                        hero.style.transform = `translateY(${scrolled * 0.4}px)`;
+                        hero.style.opacity = String(1 - (scrolled / window.innerHeight) * 0.6);
+                    }
+                    ticking = false;
                 });
+                ticking = true;
             }
         });
-    });
 
-    // ========== 5. MOUSE FOLLOW EFFECT ON HERO ==========
-    if (hero) {
         hero.addEventListener('mousemove', (e) => {
-            const { clientX, clientY } = e;
-            const { innerWidth, innerHeight } = window;
-
-            const xPercent = (clientX / innerWidth - 0.5) * 20;
-            const yPercent = (clientY / innerHeight - 0.5) * 20;
-
+            if (!heroContent) return;
+            const xPercent = (e.clientX / window.innerWidth - 0.5) * 15;
+            const yPercent = (e.clientY / window.innerHeight - 0.5) * 15;
             heroContent.style.transform = `translate(${xPercent}px, ${yPercent}px)`;
         });
 
         hero.addEventListener('mouseleave', () => {
-            heroContent.style.transform = 'translate(0, 0)';
+            if (heroContent) heroContent.style.transform = 'translate(0, 0)';
         });
     }
 
-    // ========== 6. 3D CARD TILT EFFECT ==========
-    const cards = document.querySelectorAll('.policy-card, .member-card');
+    // Scroll reveal
+    const observerOptions = {
+        threshold: 0.15,
+        rootMargin: '0px 0px -60px 0px'
+    };
 
-    cards.forEach(card => {
-        card.addEventListener('mouseenter', function () {
-            this.style.transition = 'transform 0.1s ease';
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            entry.target.style.opacity = '1';
+
+            if (entry.target.classList.contains('policy-card') ||
+                entry.target.classList.contains('stat-card')) {
+                entry.target.style.transform = 'translateY(0)';
+            } else if (entry.target.classList.contains('member-card')) {
+                entry.target.style.transform = 'scale(1)';
+            }
+
+            observer.unobserve(entry.target);
         });
+    }, observerOptions);
 
-        card.addEventListener('mousemove', function (e) {
-            const rect = this.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+    document.querySelectorAll('.scroll-reveal').forEach((el, index) => {
+        if (!prefersReducedMotion) {
+            el.style.transitionDelay = `${(index % 4) * 0.1}s`;
+        }
+        el.style.transition = 'all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1)';
+        observer.observe(el);
+    });
 
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
+    // Animated counters
+    const statNumbers = document.querySelectorAll('.stat-number');
+    let countersStarted = false;
 
-            const rotateX = (y - centerY) / 10;
-            const rotateY = (centerX - x) / 10;
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting || countersStarted) return;
+            countersStarted = true;
 
-            this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            statNumbers.forEach(num => {
+                const target = parseInt(num.dataset.target, 10);
+                if (prefersReducedMotion) {
+                    num.textContent = target;
+                    return;
+                }
+
+                const duration = 2000;
+                const start = performance.now();
+
+                function updateCounter(now) {
+                    const elapsed = now - start;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    num.textContent = Math.round(target * eased);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    }
+                }
+
+                requestAnimationFrame(updateCounter);
+            });
+
+            counterObserver.disconnect();
         });
+    }, { threshold: 0.5 });
 
-        card.addEventListener('mouseleave', function () {
-            this.style.transition = 'transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1)';
-            this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+    const statsSection = document.getElementById('stats');
+    if (statsSection) counterObserver.observe(statsSection);
+
+    // Smooth scroll with navbar offset
+    const navbar = document.getElementById('navbar');
+    const navHeight = () => navbar ? navbar.offsetHeight : 0;
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (!target) return;
+
+            const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight();
+            window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         });
     });
 
-    // ========== 7. ANIMATED PARTICLES BACKGROUND ==========
-    createParticles();
+    // Scroll spy for nav links
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
 
-    function createParticles() {
-        const particleCount = 15;
-        const hero = document.querySelector('.hero');
+    function updateActiveNav() {
+        const scrollPos = window.scrollY + navHeight() + 100;
 
-        if (!hero) return;
+        sections.forEach(section => {
+            const top = section.offsetTop;
+            const height = section.offsetHeight;
+            const id = section.getAttribute('id');
 
-        for (let i = 0; i < particleCount; i++) {
+            if (scrollPos >= top && scrollPos < top + height) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                });
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // Navbar scroll effect
+    if (navbar) {
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        }, { passive: true });
+    }
+
+    // Back to top
+    const backToTop = document.getElementById('back-to-top');
+
+    if (backToTop) {
+        window.addEventListener('scroll', () => {
+            const show = window.scrollY > 500;
+            backToTop.classList.toggle('visible', show);
+            backToTop.hidden = !show;
+        }, { passive: true });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+    }
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    if (navToggle && navMenu) {
+        navToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('active');
+            navToggle.classList.toggle('active', isOpen);
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+            navToggle.setAttribute('aria-label', isOpen ? 'ปิดเมนู' : 'เปิดเมนู');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                navToggle.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+                navToggle.setAttribute('aria-label', 'เปิดเมนู');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                navMenu.classList.remove('active');
+                navToggle.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
+    // 3D card tilt (desktop only)
+    if (!prefersReducedMotion && window.matchMedia('(min-width: 769px)').matches) {
+        document.querySelectorAll('.policy-card, .member-card').forEach(card => {
+            card.addEventListener('mousemove', function (e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateX = (y - rect.height / 2) / 15;
+                const rotateY = (rect.width / 2 - x) / 15;
+                this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = '';
+            });
+        });
+    }
+
+    // Hero particles
+    if (hero && !prefersReducedMotion) {
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < 12; i++) {
             const particle = document.createElement('div');
-            particle.className = 'particle';
-
-            // Random properties
-            const size = Math.random() * 60 + 20;
-            const startX = Math.random() * 100;
-            const startY = Math.random() * 100;
-            const duration = Math.random() * 20 + 15;
-            const delay = Math.random() * 5;
-            const opacity = Math.random() * 0.3 + 0.1;
-
+            const size = Math.random() * 50 + 15;
             particle.style.cssText = `
                 position: absolute;
                 width: ${size}px;
                 height: ${size}px;
-                left: ${startX}%;
-                top: ${startY}%;
-                background: radial-gradient(circle, rgba(255, 215, 0, ${opacity}) 0%, transparent 70%);
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                background: radial-gradient(circle, rgba(255,215,0,${Math.random() * 0.2 + 0.05}) 0%, transparent 70%);
                 border-radius: 50%;
                 pointer-events: none;
-                animation: float ${duration}s infinite ease-in-out ${delay}s;
+                animation: float ${Math.random() * 15 + 12}s infinite ease-in-out ${Math.random() * 5}s;
                 z-index: 1;
             `;
+            fragment.appendChild(particle);
+        }
+        hero.appendChild(fragment);
 
-            hero.appendChild(particle);
+        if (!document.getElementById('particle-keyframes')) {
+            const style = document.createElement('style');
+            style.id = 'particle-keyframes';
+            style.textContent = `
+                @keyframes float {
+                    0%, 100% { transform: translate(0, 0); }
+                    50% { transform: translate(15px, -30px); }
+                }
+            `;
+            document.head.appendChild(style);
         }
     }
 
-    // Add particle animation keyframes dynamically
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes float {
-            0%, 100% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            25% {
-                transform: translate(20px, -30px) rotate(90deg);
-            }
-            50% {
-                transform: translate(-20px, -60px) rotate(180deg);
-            }
-            75% {
-                transform: translate(-40px, -30px) rotate(270deg);
-            }
-        }
-    `;
-    document.head.appendChild(style);
+    // CTA ripple
+    document.querySelectorAll('.cta-btn').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            if (prefersReducedMotion) return;
 
-    // ========== 8. CTA BUTTON RIPPLE EFFECT ==========
-    const ctaBtn = document.querySelector('.cta-btn');
-
-    if (ctaBtn) {
-        ctaBtn.addEventListener('click', function (e) {
             const ripple = document.createElement('span');
             const rect = this.getBoundingClientRect();
             const size = Math.max(rect.width, rect.height);
-            const x = e.clientX - rect.left - size / 2;
-            const y = e.clientY - rect.top - size / 2;
 
             ripple.style.cssText = `
                 position: absolute;
                 width: ${size}px;
                 height: ${size}px;
-                left: ${x}px;
-                top: ${y}px;
-                background: rgba(255, 255, 255, 0.5);
+                left: ${e.clientX - rect.left - size / 2}px;
+                top: ${e.clientY - rect.top - size / 2}px;
+                background: rgba(255,255,255,0.4);
                 border-radius: 50%;
                 transform: scale(0);
                 animation: ripple 0.6s ease-out;
@@ -206,76 +294,32 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
             this.appendChild(ripple);
-
             setTimeout(() => ripple.remove(), 600);
         });
+    });
 
-        // Add ripple animation
+    if (!document.getElementById('ripple-keyframes')) {
         const rippleStyle = document.createElement('style');
-        rippleStyle.textContent = `
-            @keyframes ripple {
-                to {
-                    transform: scale(4);
-                    opacity: 0;
-                }
-            }
-        `;
+        rippleStyle.id = 'ripple-keyframes';
+        rippleStyle.textContent = `@keyframes ripple { to { transform: scale(4); opacity: 0; } }`;
         document.head.appendChild(rippleStyle);
     }
 
-    // ========== 9. SECTION TITLE ANIMATION ==========
-    const sectionTitles = document.querySelectorAll('.section-title');
+    // Section title animation
+    document.querySelectorAll('.section-title').forEach(title => {
+        const titleObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    if (!prefersReducedMotion) {
+                        entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
+                    }
+                    titleObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
 
-    const titleObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
-                titleObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    sectionTitles.forEach(title => {
         title.style.opacity = '0';
         titleObserver.observe(title);
     });
-
-    // ========== 10. PERFORMANCE OPTIMIZATION ==========
-    // Reduce animations on low-end devices
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.querySelectorAll('*').forEach(el => {
-            el.style.animation = 'none';
-            el.style.transition = 'none';
-        });
-    }
-
-    // ========== 11. NAVBAR SCROLL EFFECT ==========
-    const navbar = document.getElementById('navbar');
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
-
-    // ========== 12. MOBILE NAVIGATION TOGGLE ==========
-    const navToggle = document.getElementById('nav-toggle');
-    const navMenu = document.getElementById('nav-menu');
-
-    if (navToggle) {
-        navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-
-        // Close menu when clicking on a link
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-            });
-        });
-    }
-
-    console.log('🎨 MW Shine Together - Animations Loaded Successfully!');
 });
