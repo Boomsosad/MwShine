@@ -4,34 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MW Shine Together ">
+    <meta name="description" content="MW Shine Together — พรรคนักเรียน ร่วมมือ ส่องสว่าง เติบโตไปด้วยกัน">
     <meta name="keywords" content="MW Shine, พรรคนักเรียน, เอ็มวิทย์, นโยบายนักเรียน, โรงเรียน">
     <meta name="author" content="MW Shine Together">
+    <meta name="theme-color" content="#0047AB">
+    <meta property="og:title" content="MW Shine Together's Party">
+    <meta property="og:description" content="ร่วมมือ • ส่องสว่าง • เติบโตไปด้วยกัน">
+    <meta property="og:type" content="website">
     <title>MW Shine Together's Party</title>
 
-    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700;800;900&display=swap"
         rel="stylesheet">
-
-    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar" id="navbar">
+    <a href="#hero" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+    <nav class="navbar" id="navbar" aria-label="เมนูหลัก">
         <div class="container nav-container">
-            <div class="nav-logo">
-                <img src="Images/School_logo.png" alt="MW Shine Logo" class="logo-icon">
+            <a href="#hero" class="nav-logo">
+                <img src="Images/School_logo.png" alt="MW Shine Logo" class="logo-icon" width="45" height="45">
                 <span class="logo-text">MW SHINE TOGETHER</span>
-            </div>
+            </a>
             <ul class="nav-menu" id="nav-menu">
-                <li class="nav-item"><a href="#hero" class="nav-link">หน้าแรก</a></li>
+                <li class="nav-item"><a href="#hero" class="nav-link active">หน้าแรก</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">เกี่ยวกับเรา</a></li>
                 <li class="nav-item"><a href="#policies" class="nav-link">นโยบาย</a></li>
                 <li class="nav-item"><a href="#members" class="nav-link">ทีมงาน</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">ติดต่อ</a></li>
             </ul>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" id="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false"
+                aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -39,67 +46,144 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero" id="hero">
+        <div class="hero-badge scroll-reveal">พรรคนักเรียน ปีการศึกษา 2569</div>
         <div class="container hero-content" id="hero-content">
-            <h1>MW SHINE<br>TOGETHER</h1>
+            <h1>MW SHINE<br><span class="hero-highlight">TOGETHER</span></h1>
             <p>ร่วมมือ • ส่องสว่าง • เติบโตไปด้วยกัน</p>
-            <a href="#policies" class="cta-btn">ทำความรู้จักพวกเรา</a>
+            <div class="hero-actions">
+                <a href="#policies" class="cta-btn">ทำความรู้จักพวกเรา</a>
+                <a href="#contact" class="cta-btn cta-btn-outline">ติดต่อทีมงาน</a>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator" aria-label="เลื่อนลง">
+            <span></span>
+        </a>
+    </section>
+
+    <section class="stats" id="stats" aria-label="สถิติความมุ่งมั่น">
+        <div class="container stats-grid">
+            <div class="stat-card scroll-reveal">
+                <span class="stat-number" data-target="12">0</span>
+                <span class="stat-label">นโยบายหลัก</span>
+            </div>
+            <div class="stat-card scroll-reveal">
+                <span class="stat-number" data-target="4">0</span>
+                <span class="stat-label">ทีมบริหาร</span>
+            </div>
+            <div class="stat-card scroll-reveal">
+                <span class="stat-number" data-target="100">0</span>
+                <span class="stat-suffix">%</span>
+                <span class="stat-label">ทุนเสียงนักเรียน</span>
+            </div>
+            <div class="stat-card scroll-reveal">
+                <span class="stat-number" data-target="365">0</span>
+                <span class="stat-label">วันพร้อมรับฟัง</span>
+            </div>
         </div>
     </section>
 
-    <!-- Policies Section -->
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div class="about-text scroll-reveal">
+                <span class="section-tag">เกี่ยวกับเรา</span>
+                <h2 class="section-title left">ทำไมต้อง MW Shine Together?</h2>
+                <p>เราเชื่อว่าโรงเรียนที่ดีเริ่มต้นจากเสียงของนักเรียน MW Shine Together
+                    ถูกก่อตั้งขึ้นเพื่อสร้างพื้นที่ที่ทุกคนได้รับการรับฟัง มีส่วนร่วม และเติบโตไปด้วยกัน</p>
+                <p>ไม่ว่าจะเป็นเรื่องวิชาการ สิ่งแวดล้อม หรือชีวิตประจำวันในโรงเรียน
+                    เราพร้อมลงมือทำจริง ไม่ใช่แค่สัญญา</p>
+                <ul class="about-values">
+                    <li><span class="value-icon" aria-hidden="true">🤝</span> ร่วมมือกับทุกฝ่ายในโรงเรียน</li>
+                    <li><span class="value-icon" aria-hidden="true">✨</span> สร้างสรรค์กิจกรรมที่มีประโยชน์จริง</li>
+                    <li><span class="value-icon" aria-hidden="true">📣</span> เปิดรับฟังและตอบสนองทุกเสียง</li>
+                </ul>
+            </div>
+            <div class="about-visual scroll-reveal">
+                <div class="vision-card">
+                    <h3>วิสัยทัศน์</h3>
+                    <p>โรงเรียนที่นักเรียนทุกคนรู้สึกว่าเป็นบ้าน — ปลอดภัย สร้างสรรค์ และเต็มไปด้วยโอกาส</p>
+                </div>
+                <div class="vision-card accent">
+                    <h3>พันธกิจ</h3>
+                    <p>ผลักดันนโยบายที่ตอบโจทย์ชีวิตจริง พัฒนาระบบที่โปร่งใส และสร้างชุมชนนักเรียนที่แข็งแกร่ง</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="policies" id="policies">
         <div class="container">
+            <span class="section-tag center">นโยบายของเรา</span>
             <h2 class="section-title">นโยบายหลัก</h2>
             <div class="policy-grid">
                 <article class="policy-card scroll-reveal">
                     <span class="policy-icon" aria-hidden="true">📚</span>
                     <h3>Academic Support</h3>
                     <p>ระบบพี่รหัส-น้องรหัสออนไลน์ คลังข้อสอบกลางที่เข้าถึงง่าย และติวเตอร์อาสาจากรุ่นพี่</p>
+                    <span class="policy-tag">วิชาการ</span>
                 </article>
                 <article class="policy-card scroll-reveal">
                     <span class="policy-icon" aria-hidden="true">💡</span>
                     <h3>Voice of Students</h3>
                     <p>พื้นที่ปล่อยของ Open Mic ทุกเที่ยงวันศุกร์ และระบบร้องเรียนปัญหาโรงเรียนแบบ Anonymous</p>
+                    <span class="policy-tag">เสียงนักเรียน</span>
                 </article>
                 <article class="policy-card scroll-reveal">
                     <span class="policy-icon" aria-hidden="true">🌱</span>
                     <h3>Green School</h3>
                     <p>ลดการใช้พลาสติกในโรงอาหาร เปลี่ยนขยะให้เป็นคะแนนสะสมแลกของรางวัล</p>
+                    <span class="policy-tag">สิ่งแวดล้อม</span>
+                </article>
+                <article class="policy-card scroll-reveal">
+                    <span class="policy-icon" aria-hidden="true">🎨</span>
+                    <h3>Creative Campus</h3>
+                    <p>จัดนิทรรศการผลงานนักเรียน คลับศิลปะ และกิจกรรมแลกเปลี่ยนวัฒนธรรมทุกเทอม</p>
+                    <span class="policy-tag">กิจกรรม</span>
+                </article>
+                <article class="policy-card scroll-reveal">
+                    <span class="policy-icon" aria-hidden="true">💪</span>
+                    <h3>Wellness First</h3>
+                    <p>มุมพักผ่อนใจในโรงเรียน กิจกรรมกีฬาสัปดาห์ละครั้ง และระบบดูแลสุขภาพจิตเบื้องต้น</p>
+                    <span class="policy-tag">สุขภาพ</span>
+                </article>
+                <article class="policy-card scroll-reveal">
+                    <span class="policy-icon" aria-hidden="true">🔒</span>
+                    <h3>Safe Space</h3>
+                    <p>ปรับปรุงแสงสว่างในห้องน้ำและทางเดิน ระบบแจ้งเหตุด่วน และทีมตอบสนองภายใน 24 ชม.</p>
+                    <span class="policy-tag">ความปลอดภัย</span>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- Members Section -->
     <section class="members" id="members">
         <div class="container">
+            <span class="section-tag center">ทีมของเรา</span>
             <h2 class="section-title">ทีมบริหาร</h2>
             <div class="members-grid">
                 <article class="member-card scroll-reveal">
-                    <div class="member-img" role="img" aria-label="ภาพของนายภานุวัฒน์"></div>
+                    <div class="member-img" data-initials="ซัน" role="img" aria-label="ภาพของนายภานุวัฒน์"></div>
                     <div class="member-info">
                         <div class="member-name">นายภานุวัฒน์ (ซัน)</div>
                         <div class="member-role">ประธานนักเรียน</div>
                     </div>
                 </article>
                 <article class="member-card scroll-reveal">
-                    <div class="member-img" role="img" aria-label="ภาพของนางสาวอริสรา"></div>
+                    <div class="member-img" data-initials="มายด์" role="img" aria-label="ภาพของนางสาวอริสรา"></div>
                     <div class="member-info">
                         <div class="member-name">นางสาวอริสรา (มายด์)</div>
                         <div class="member-role">รองประธานฝ่ายวิชาการ</div>
                     </div>
                 </article>
                 <article class="member-card scroll-reveal">
-                    <div class="member-img" role="img" aria-label="ภาพของนายกิตติ"></div>
+                    <div class="member-img" data-initials="ท็อป" role="img" aria-label="ภาพของนายกิตติ"></div>
                     <div class="member-info">
                         <div class="member-name">นายกิตติ (ท็อป)</div>
                         <div class="member-role">เหรัญญิก</div>
                     </div>
                 </article>
                 <article class="member-card scroll-reveal">
-                    <div class="member-img" role="img" aria-label="ภาพของนางสาวรินรดา"></div>
+                    <div class="member-img" data-initials="ริน" role="img" aria-label="ภาพของนางสาวรินรดา"></div>
                     <div class="member-info">
                         <div class="member-name">นางสาวรินรดา (ริน)</div>
                         <div class="member-role">ฝ่ายประชาสัมพันธ์</div>
@@ -109,7 +193,47 @@
         </div>
     </section>
 
-    <!-- JavaScript -->
+    <section class="contact" id="contact">
+        <div class="container contact-content scroll-reveal">
+            <span class="section-tag center light">ติดต่อเรา</span>
+            <h2 class="section-title light">มีไอเดียหรือข้อเสนอแนะ?</h2>
+            <p class="contact-desc">เราอยากฟังจากคุณ ส่งข้อความมาหาเราได้เลย ทุกเสียงมีความหมาย</p>
+            <div class="contact-actions">
+                <a href="mailto:mwshine.together@school.edu" class="cta-btn">ส่งอีเมลถึงเรา</a>
+                <a href="https://line.me" class="cta-btn cta-btn-outline" target="_blank" rel="noopener noreferrer">แอดไลน์ทีมงาน</a>
+            </div>
+            <div class="contact-channels">
+                <a href="#" class="channel-link" aria-label="Facebook">
+                    <span aria-hidden="true">📘</span> Facebook
+                </a>
+                <a href="#" class="channel-link" aria-label="Instagram">
+                    <span aria-hidden="true">📸</span> Instagram
+                </a>
+                <a href="#" class="channel-link" aria-label="TikTok">
+                    <span aria-hidden="true">🎵</span> TikTok
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="Images/School_logo.png" alt="" class="footer-logo" width="40" height="40" aria-hidden="true">
+                <span>MW SHINE TOGETHER</span>
+            </div>
+            <p class="footer-tagline">ร่วมมือ • ส่องสว่าง • เติบโตไปด้วยกัน</p>
+            <p class="footer-copy">&copy; 2026 MW Shine Together. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="กลับขึ้นด้านบน" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
+
     <script src="script.js"></script>
 </body>
 
