@@ -23,37 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(revealHero, 300);
     }
 
-    // Parallax on hero
-    const hero = document.querySelector('.hero');
-    let ticking = false;
-
-    if (hero && !prefersReducedMotion) {
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                requestAnimationFrame(() => {
-                    const scrolled = window.pageYOffset;
-                    if (scrolled < window.innerHeight) {
-                        hero.style.transform = `translateY(${scrolled * 0.4}px)`;
-                        hero.style.opacity = String(1 - (scrolled / window.innerHeight) * 0.6);
-                    }
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        });
-
-        hero.addEventListener('mousemove', (e) => {
-            if (!heroContent) return;
-            const xPercent = (e.clientX / window.innerWidth - 0.5) * 15;
-            const yPercent = (e.clientY / window.innerHeight - 0.5) * 15;
-            heroContent.style.transform = `translate(${xPercent}px, ${yPercent}px)`;
-        });
-
-        hero.addEventListener('mouseleave', () => {
-            if (heroContent) heroContent.style.transform = 'translate(0, 0)';
-        });
-    }
-
     // Scroll reveal
     const observerOptions = {
         threshold: 0.15,
@@ -216,59 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 navToggle.setAttribute('aria-expanded', 'false');
             }
         });
-    }
-
-    // 3D card tilt (desktop only)
-    if (!prefersReducedMotion && window.matchMedia('(min-width: 769px)').matches) {
-        document.querySelectorAll('.policy-card, .member-card').forEach(card => {
-            card.addEventListener('mousemove', function (e) {
-                const rect = this.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const rotateX = (y - rect.height / 2) / 15;
-                const rotateY = (rect.width / 2 - x) / 15;
-                this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-            });
-
-            card.addEventListener('mouseleave', function () {
-                this.style.transform = '';
-            });
-        });
-    }
-
-    // Hero particles
-    if (hero && !prefersReducedMotion) {
-        const fragment = document.createDocumentFragment();
-        for (let i = 0; i < 12; i++) {
-            const particle = document.createElement('div');
-            const size = Math.random() * 50 + 15;
-            particle.style.cssText = `
-                position: absolute;
-                width: ${size}px;
-                height: ${size}px;
-                left: ${Math.random() * 100}%;
-                top: ${Math.random() * 100}%;
-                background: radial-gradient(circle, rgba(255,215,0,${Math.random() * 0.2 + 0.05}) 0%, transparent 70%);
-                border-radius: 50%;
-                pointer-events: none;
-                animation: float ${Math.random() * 15 + 12}s infinite ease-in-out ${Math.random() * 5}s;
-                z-index: 1;
-            `;
-            fragment.appendChild(particle);
-        }
-        hero.appendChild(fragment);
-
-        if (!document.getElementById('particle-keyframes')) {
-            const style = document.createElement('style');
-            style.id = 'particle-keyframes';
-            style.textContent = `
-                @keyframes float {
-                    0%, 100% { transform: translate(0, 0); }
-                    50% { transform: translate(15px, -30px); }
-                }
-            `;
-            document.head.appendChild(style);
-        }
     }
 
     // CTA ripple
